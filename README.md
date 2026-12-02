@@ -1,14 +1,31 @@
-This repository contains the Pest Plugin for Browser.
+# Fledge Pest Browser
 
-> If you want to start testing your application with Pest, visit the main **[Pest Repository](https://github.com/pestphp/pest)**.
+A Fledge fork of the Pest browser plugin. It runs on `webpatser/fledge-fiber` and `webpatser/fledge-loop` instead of amphp and `revolt/event-loop`. fledge-loop conflicts with Revolt (one event loop per process), so the upstream plugin cannot be installed next to current Fledge.
 
-- Explore our docs at **[pestphp.com »](https://pestphp.com)**
-- Follow the creator Nuno Maduro:
-    - YouTube: **[youtube.com/@nunomaduro](https://www.youtube.com/@nunomaduro)** — Videos every weekday
-    - Twitch: **[twitch.tv/enunomaduro](https://www.twitch.tv/enunomaduro)** — Streams (almost) every weekday
-    - Twitter / X: **[x.com/enunomaduro](https://x.com/enunomaduro)**
-    - LinkedIn: **[linkedin.com/in/nunomaduro](https://www.linkedin.com/in/nunomaduro)**
-    - Instagram: **[instagram.com/enunomaduro](https://www.instagram.com/enunomaduro)**
-    - Tiktok: **[tiktok.com/@enunomaduro](https://www.tiktok.com/@enunomaduro)**
+## Install
 
-Pest is an open-sourced software licensed under the **[MIT license](https://opensource.org/licenses/MIT)**.
+```bash
+composer require --dev webpatser/fledge-pest-browser
+```
+
+The package `replace`s `pestphp/pest-plugin-browser` and keeps the `Pest\Browser\` namespace, so your tests stay unchanged. Remove the upstream plugin from your `require-dev` when you swap.
+
+Requires PHP 8.6.
+
+## Versioning
+
+`5.2.0.1` is Fledge patch 1 on top of upstream 5.2.0. The first three segments match upstream; the fourth is bumped for Fledge-only changes.
+
+## Native MySQL/MariaDB driver caveat
+
+The browser server runs in-process. On fledge-fiber's `fledge-mysql-native` and `fledge-mariadb-native` drivers, request fibers get their own connection and cannot see the test's uncommitted transaction, so `RefreshDatabase` and `DatabaseTransactions` do not work. Use `DatabaseTruncation`, or run browser tests on the stock driver.
+
+See [ORIGINS.md](ORIGINS.md) for where this fork comes from and [CHANGELOG.md](CHANGELOG.md) for releases.
+
+---
+
+# Upstream README
+
+This repository contains the Pest Plugin for Browser. To start testing your application with Pest, visit the main [Pest repository](https://github.com/pestphp/pest) and the [Pest docs](https://pestphp.com).
+
+Pest is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
