@@ -11,7 +11,7 @@ it('accepts JSON request bodies larger than the default 128 KiB limit', function
         'received_count' => count($request->json('items', [])),
     ]);
 
-    // Build a payload that comfortably exceeds Amp's 128 KiB default.
+    // Build a payload that comfortably exceeds the HTTP server's 128 KiB default.
     $items = [];
     for ($i = 0; $i < 5000; $i++) {
         $items[] = [

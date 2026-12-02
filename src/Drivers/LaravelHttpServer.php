@@ -4,17 +4,17 @@ declare(strict_types=1);
 
 namespace Pest\Browser\Drivers;
 
-use Amp\ByteStream\ReadableResourceStream;
-use Amp\Http\Cookie\RequestCookie;
-use Amp\Http\Server\DefaultErrorHandler;
-use Amp\Http\Server\Driver\DefaultHttpDriverFactory;
-use Amp\Http\Server\HttpServer as AmpHttpServer;
-use Amp\Http\Server\HttpServerStatus;
-use Amp\Http\Server\Request as AmpRequest;
-use Amp\Http\Server\RequestHandler\ClosureRequestHandler;
-use Amp\Http\Server\Response;
-use Amp\Http\Server\SocketHttpServer;
 use Closure;
+use Fledge\Async\Http\Cookie\RequestCookie;
+use Fledge\Async\Http\Server\DefaultErrorHandler;
+use Fledge\Async\Http\Server\Driver\DefaultHttpDriverFactory;
+use Fledge\Async\Http\Server\HttpServer as FledgeHttpServer;
+use Fledge\Async\Http\Server\HttpServerStatus;
+use Fledge\Async\Http\Server\Request as FledgeRequest;
+use Fledge\Async\Http\Server\RequestHandler\ClosureRequestHandler;
+use Fledge\Async\Http\Server\Response;
+use Fledge\Async\Http\Server\SocketHttpServer;
+use Fledge\Async\Stream\ReadableResourceStream;
 use Illuminate\Contracts\Debug\ExceptionHandler;
 use Illuminate\Contracts\Http\Kernel as HttpKernel;
 use Illuminate\Cookie\CookieJar;
@@ -44,7 +44,7 @@ final class LaravelHttpServer implements HttpServer
     /**
      * The underlying socket server instance, if any.
      */
-    private ?AmpHttpServer $socket = null;
+    private ?FledgeHttpServer $socket = null;
 
     /**
      * The original asset URL, if set.
@@ -101,11 +101,11 @@ final class LaravelHttpServer implements HttpServer
      */
     public function start(): void
     {
-        if ($this->socket instanceof AmpHttpServer) {
+        if ($this->socket instanceof FledgeHttpServer) {
             return;
         }
 
-        // Increase the body size limit beyond Amp's 128-KiB
+        // Increase the body size limit beyond the server's 128-KiB
         // default to prevent deadlocks when reading large
         // JSON payloads in POST, PUT, and PATCH requests.
         $this->socket = $server = SocketHttpServer::createForDirectAccess(
@@ -129,10 +129,10 @@ final class LaravelHttpServer implements HttpServer
     public function stop(): void
     {
         // @codeCoverageIgnoreStart
-        if ($this->socket instanceof AmpHttpServer) {
+        if ($this->socket instanceof FledgeHttpServer) {
             $this->flush();
 
-            if ($this->socket instanceof AmpHttpServer) {
+            if ($this->socket instanceof FledgeHttpServer) {
                 if (in_array($this->socket->getStatus(), [HttpServerStatus::Starting, HttpServerStatus::Started], true)) {
                     $this->socket->stop();
                 }
@@ -147,7 +147,7 @@ final class LaravelHttpServer implements HttpServer
      */
     public function flush(): void
     {
-        if (! $this->socket instanceof AmpHttpServer) {
+        if (! $this->socket instanceof FledgeHttpServer) {
             return;
         }
 
@@ -209,7 +209,7 @@ final class LaravelHttpServer implements HttpServer
      */
     public function syncGeneratedUrls(?string $url = null): void
     {
-        if (! $this->socket instanceof AmpHttpServer) {
+        if (! $this->socket instanceof FledgeHttpServer) {
             return;
         }
 
@@ -243,7 +243,7 @@ final class LaravelHttpServer implements HttpServer
      */
     private function url(): string
     {
-        if (! $this->socket instanceof AmpHttpServer) {
+        if (! $this->socket instanceof FledgeHttpServer) {
             throw new ServerNotFoundException('The HTTP server is not running.');
         }
 
@@ -276,7 +276,7 @@ final class LaravelHttpServer implements HttpServer
     /**
      * Handle the incoming request and return a response.
      */
-    private function handleRequest(AmpRequest $request): Response
+    private function handleRequest(FledgeRequest $request): Response
     {
         GlobalState::flush();
 

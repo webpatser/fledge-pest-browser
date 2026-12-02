@@ -18,10 +18,10 @@ final readonly class Livewire
      */
     public static function test(Component|string $name, array $parameters = []): TestableLivewire
     {
-        if ($name instanceof Component) {
-            $name = $name::class;
-        }
-
+        // A Component instance goes to Livewire as is: it registers the object
+        // under a random name. Passing $name::class would hand an anonymous
+        // class name (with a NUL byte) to the Finder, and is_dir() throws a
+        // ValueError on NUL bytes since PHP 8.6.
         $testable = Testable::create(
             $name,
             $parameters,

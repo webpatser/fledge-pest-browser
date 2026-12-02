@@ -4,15 +4,15 @@ declare(strict_types=1);
 
 namespace Pest\Browser\Playwright;
 
-use Amp\Websocket\Client\WebsocketConnection;
-use Amp\Websocket\WebsocketMessage;
+use Fledge\Async\WebSocket\Client\WebsocketConnection;
+use Fledge\Async\WebSocket\WebsocketMessage;
 use Generator;
 use Pest\Browser\Exceptions\PlaywrightOutdatedException;
 use PHPUnit\Framework\ExpectationFailedException;
 use RuntimeException;
 use Throwable;
 
-use function Amp\Websocket\Client\connect;
+use function Fledge\Async\WebSocket\Client\connect;
 
 /**
  * @internal

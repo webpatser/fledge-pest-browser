@@ -2,12 +2,12 @@
 
 declare(strict_types=1);
 
-use Amp\Socket\ConnectContext;
-use Amp\Socket\ConnectException;
-use Amp\Socket\Socket;
+use Fledge\Async\Stream\ConnectContext;
+use Fledge\Async\Stream\ConnectException;
+use Fledge\Async\Stream\Socket;
 use Tests\Support\ExternalSite;
 
-use function Amp\Socket\connect;
+use function Fledge\Async\Stream\connect;
 
 it('stops the external fixture server even when the callback throws', function (bool $fail): void {
     $address = null;

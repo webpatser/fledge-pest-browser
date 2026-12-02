@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace Pest\Browser;
 
-use Amp\ByteStream\ReadableResourceStream;
+use Fledge\Async\Stream\ReadableResourceStream;
 use Pest\Browser\Playwright\Playwright;
 use Pest\Support\Container;
 use PHPUnit\Framework\Assert;
@@ -13,8 +13,8 @@ use PHPUnit\Framework\TestStatus\TestStatus;
 use ReflectionClass;
 use Symfony\Component\Console\Output\OutputInterface;
 
-use function Amp\async;
-use function Amp\delay;
+use function Fledge\Async\async;
+use function Fledge\Async\delay;
 
 /**
  * @internal

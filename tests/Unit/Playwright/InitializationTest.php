@@ -2,8 +2,8 @@
 
 declare(strict_types=1);
 
-use Amp\Websocket\Client\WebsocketConnection;
-use Amp\Websocket\WebsocketMessage;
+use Fledge\Async\WebSocket\Client\WebsocketConnection;
+use Fledge\Async\WebSocket\WebsocketMessage;
 use Pest\Browser\Enums\BrowserType;
 use Pest\Browser\Playwright\BrowserFactory;
 use Pest\Browser\Playwright\Client;

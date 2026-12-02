@@ -2,8 +2,8 @@
 
 declare(strict_types=1);
 
-use Amp\Websocket\Client\WebsocketConnection;
-use Amp\Websocket\WebsocketMessage;
+use Fledge\Async\WebSocket\Client\WebsocketConnection;
+use Fledge\Async\WebSocket\WebsocketMessage;
 use Pest\Browser\Playwright\Client;
 use PHPUnit\Framework\ExpectationFailedException;
 
@@ -31,7 +31,7 @@ it('waits for the navigation response after load events from other documents', f
     $responses = iterator_to_array($client->execute('main-frame', $method, ['waitUntil' => 'load']));
 
     expect($received)->toBe(3)
-        ->and($responses[array_key_last($responses)]['id'])->toBe($requestId);
+        ->and(array_last($responses)['id'])->toBe($requestId);
 })->with(['goto', 'reload']);
 
 it('reports a navigation failure even when a load event arrived first', function (): void {
