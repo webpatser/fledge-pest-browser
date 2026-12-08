@@ -11,6 +11,7 @@ use Pest\Browser\Playwright\Playwright;
 use Pest\Browser\Playwright\Tracing;
 use Pest\Browser\ServerManager;
 use Pest\Browser\Support\Step;
+use PHPUnit\Framework\Assert;
 use PHPUnit\Framework\ExpectationFailedException;
 use Throwable;
 
@@ -42,6 +43,14 @@ final readonly class AwaitableWebpage
             'keys',
             'drag',
             'append',
+            // Retrying would run the whole callback again, and with it every action
+            // inside that already reached the page.
+            'withKeyDown',
+            // Same as withKeyDown: a retry runs the whole callback again, so a click
+            // inside a frame that already reached the page would fire twice.
+            'withinFrame',
+            // submit() is a click on the form's submit button.
+            'submit',
             // Retrying can start another load or traverse another history entry. Let
             // Playwright wait within a single navigation attempt.
             'navigate',
@@ -70,6 +79,8 @@ final readonly class AwaitableWebpage
                 fn () => $webpage->{$name}(...$arguments),
             );
 
+        $assertionCount = Assert::getCount();
+
         try {
             $tracing = $this->page->context()->tracing();
 
@@ -86,6 +97,10 @@ final readonly class AwaitableWebpage
                 $result = $call();
             }
         } catch (ExpectationFailedException $e) {
+            if (Assert::getCount() === $assertionCount) {
+                expect(true)->toBeTrue();
+            }
+
             ServerManager::instance()->http()->throwLastThrowableIfNeeded();
 
             try {

@@ -17,11 +17,11 @@
         "ext-sockets": "*",
         "pestphp/pest": "^5.2.1",
         "pestphp/pest-plugin": "^5.0.0",
-        "symfony/process": "^8.1.7",
+        "symfony/process": "^8.1.10",
         "webpatser/fledge-fiber": "^13.45.0.0"
     },
     "replace": {
-        "pestphp/pest-plugin-browser": "5.2.*"
+        "pestphp/pest-plugin-browser": "5.3.*"
     },
     "autoload": {
         "psr-4": {
