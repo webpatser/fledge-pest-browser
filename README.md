@@ -14,7 +14,7 @@ Requires PHP 8.6.
 
 ## Versioning
 
-`5.2.0.1` is Fledge patch 1 on top of upstream 5.2.0. The first three segments match upstream; the fourth is bumped for Fledge-only changes.
+`5.3.0.3` is Fledge patch 3 on top of upstream 5.3.0. The first three segments match upstream; the fourth is bumped for Fledge-only changes.
 
 ## Native MySQL/MariaDB driver caveat
 

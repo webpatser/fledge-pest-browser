@@ -2,7 +2,7 @@
 
 | Package | Origin | Based on | Forked | License |
 |---|---|---|---|---|
-| `webpatser/fledge-pest-browser` | derived from pestphp/pest-plugin-browser | v5.2.0 | 2026-12-02 | MIT |
+| `webpatser/fledge-pest-browser` | derived from pestphp/pest-plugin-browser | v5.3.0 | 2026-12-02 | MIT |
 
 ## What changed
 
